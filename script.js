@@ -188,13 +188,79 @@
   writeMessage();
   paint();
 
-  // Barra in basso su telefono, quando la prenotazione non si vede più.
+  // Barra in basso su telefono: appare quando né l'ingresso né la prenotazione sono in vista.
   const dock = document.getElementById("dock");
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(([entry]) => {
-      const show = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+  const zones = [...document.querySelectorAll("[data-hero], #prenota")];
+  if ("IntersectionObserver" in window && zones.length) {
+    const seen = new Set();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => (entry.isIntersecting ? seen.add(entry.target) : seen.delete(entry.target)));
+      const show = seen.size === 0 && window.scrollY > 0;
       dock.hidden = !show;
       document.body.classList.toggle("has-dock", show);
-    }).observe(document.getElementById("prenota"));
+    });
+    zones.forEach((zone) => observer.observe(zone));
   }
+})();
+
+// Ingresso: le tre foto cambiano a turno, così passano tutti gli ospiti.
+(() => {
+  const fan = document.querySelector(".fan");
+  if (!fan || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const photos = [
+    ["cucciolo-golden", "Un cucciolo", "50% 50%", "Cucciolo di golden retriever color crema sdraiato sul tavolo da toelettatura, con le zampe in avanti"],
+    ["linda", "Linda", "50% 65%", "Daniele sorride seduto accanto a Linda, un grande bovaro del bernese"],
+    ["dream", "Dream", "50% 30%", "Daniele con il pollice alzato accanto a Dream, terranova dal pelo nero"],
+    ["prima-dopo-golden", "Prima e dopo", "50% 50%", "Un golden retriever prima e dopo la toelettatura: il pelo arruffato diventa soffice e lucido", "#F68535"],
+    ["jody", "Jody", "50% 50%", "Jody, volpino di Pomerania color miele, sul tavolo da toelettatura con la lingua fuori"],
+    ["carlotta", "Carlotta", "50% 18%", "Carlotta, carlino chiaro con il muso scuro e la lingua di lato"],
+    ["leo-milo", "Leo e Milo", "50% 50%", "Leo e Milo, due cani in piedi uno accanto all'altro sul piano di granito"],
+    ["prima-dopo-setter", "Prima e dopo", "50% 50%", "Un setter inglese prima e dopo la toelettatura: il pelo diventa liscio e ordinato", "#F78535"],
+    ["cucciole", "Due cucciole", "50% 50%", "Due cucciole di spitz arancio e bianco sul tavolo da toelettatura"],
+    ["gatto", "Un gatto", "50% 42%", "Gatto color crema dal pelo corto, accovacciato sul piano di granito"],
+    ["corgi", "Un corgi", "50% 50%", "Corgi seduto sul piano di granito, con le orecchie dritte e la bocca aperta"],
+    ["prima-dopo-volpino", "Prima e dopo", "50% 50%", "Un volpino di Pomerania prima e dopo la toelettatura: dal pelo bagnato a una nuvola soffice", "#FCA284"],
+  ];
+  const slots = [...fan.querySelectorAll(".print--fan")].map((li) => ({
+    photo: li.querySelector(".photo"), img: li.querySelector("img"), cap: li.querySelector("figcaption"),
+  }));
+  const pause = document.getElementById("fan-pause");
+  let next = slots.length, turn = 0, timer = null, userPaused = false, inView = true;
+
+  const swap = () => {
+    const slot = slots[turn++ % slots.length];
+    const [file, name, pos, alt, bg] = photos[next++ % photos.length];
+    const loader = new Image();
+    loader.src = `foto/${file}.webp`;
+    loader.decode().catch(() => {}).then(() => {
+      slot.photo.classList.add("is-out");
+      setTimeout(() => {
+        slot.img.src = loader.src;
+        slot.img.alt = alt;
+        slot.img.style.objectPosition = pos;
+        slot.img.style.objectFit = bg ? "contain" : "";
+        slot.photo.style.background = bg || "";
+        slot.cap.textContent = name;
+        slot.photo.classList.remove("is-out");
+      }, 450);
+    });
+  };
+
+  const update = () => {
+    const run = !userPaused && inView && !document.hidden;
+    if (run && !timer) timer = setInterval(swap, 3200);
+    if (!run && timer) { clearInterval(timer); timer = null; }
+  };
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; update(); }).observe(fan);
+  }
+  document.addEventListener("visibilitychange", update);
+  pause.hidden = false;
+  pause.addEventListener("click", () => {
+    userPaused = !userPaused;
+    pause.textContent = userPaused ? "Fai ripartire le foto" : "Ferma le foto";
+    update();
+  });
+  update();
 })();

@@ -82,13 +82,78 @@
 
   <main id="contenuto" tabindex="-1">
 
+    <!-- ── Ingresso ── -->
+    <section class="booking hero2" data-hero aria-labelledby="titolo">
+      <div class="booking__inner hero2__inner">
+        <div>
+          <h1 id="titolo">Toelettatura per cani e gatti, a Oristano.</h1>
+          <p class="booking__lead">Si viene su appuntamento: bagno, rimozione del sottopelo, taglio e sfoltitura, nodi, e la prima volta dei cuccioli.</p>
+          <div class="hero2__actions">
+            <a class="btn btn--yellow" href="#prenota"><svg aria-hidden="true"><use href="#i-chat"/></svg> Prenota un appuntamento</a>
+            <a class="btn btn--ghost" href="tel:+393792393754"><svg aria-hidden="true"><use href="#i-phone"/></svg> Chiama</a>
+          </div>
+          <p class="hero2__where">Via Valle d'Aosta 4d, Oristano. <a href="#dove">Come arrivare</a></p>
+        </div>
+        <div>
+          <ul class="fan">
+            <li class="print print--fan"><figure><div class="photo"><img src="foto/cucciolo-golden.webp" width="1100" height="1020" alt="Cucciolo di golden retriever color crema sdraiato sul tavolo da toelettatura, con le zampe in avanti" style="object-position: 50% 50%"></div><figcaption>Un cucciolo</figcaption></figure></li>
+            <li class="print print--fan"><figure><div class="photo"><img src="foto/linda.webp" width="640" height="853" alt="Daniele sorride seduto accanto a Linda, un grande bovaro del bernese" style="object-position: 50% 65%"></div><figcaption>Linda</figcaption></figure></li>
+            <li class="print print--fan"><figure><div class="photo"><img src="foto/dream.webp" width="640" height="852" alt="Daniele con il pollice alzato accanto a Dream, terranova dal pelo nero" style="object-position: 50% 30%"></div><figcaption>Dream</figcaption></figure></li>
+          </ul>
+          <button type="button" class="fan__pause" id="fan-pause" hidden>Ferma le foto</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Album ── -->
+    <section class="album" aria-labelledby="ospiti">
+      <div class="wrap">
+        <h2 id="ospiti">I nostri ospiti</h2>
+        <p class="section-lead">Qualcuno di quelli che sono passati dal tavolo di Daniele.</p>
+        <ul class="album__grid album__grid--six">
+          <li class="print"><figure><div class="photo"><img src="foto/jody.webp" width="640" height="640" alt="Jody, volpino di Pomerania color miele, sul tavolo da toelettatura con la lingua fuori" loading="lazy" decoding="async"></div><figcaption><strong>Jody</strong>volpino di Pomerania</figcaption></figure></li>
+          <li class="print"><figure><div class="photo"><img src="foto/carlotta.webp" width="640" height="1138" alt="Carlotta, carlino chiaro con il muso scuro e la lingua di lato" loading="lazy" decoding="async" style="object-position: 50% 18%"></div><figcaption><strong>Carlotta</strong>carlino</figcaption></figure></li>
+          <li class="print"><figure><div class="photo"><img src="foto/leo-milo.webp" width="640" height="640" alt="Leo e Milo, due cani in piedi uno accanto all'altro sul piano di granito" loading="lazy" decoding="async"></div><figcaption><strong>Leo e Milo</strong>fratelli inseparabili</figcaption></figure></li>
+          <li class="print"><figure><div class="photo"><img src="foto/cucciole.webp" width="640" height="640" alt="Due cucciole di spitz arancio e bianco sul tavolo da toelettatura" loading="lazy" decoding="async"></div><figcaption><strong>Due cucciole</strong>spitz, alla prima toelettatura</figcaption></figure></li>
+          <li class="print"><figure><div class="photo"><img src="foto/gatto.webp" width="640" height="1136" alt="Gatto color crema dal pelo corto, accovacciato sul piano di granito" loading="lazy" decoding="async" style="object-position: 50% 42%"></div><figcaption><strong>Uno di tre gatti</strong>Valentino, Memphis e Minnesota</figcaption></figure></li>
+          <li class="print"><figure><div class="photo"><img src="foto/corgi.webp" width="640" height="640" alt="Corgi seduto sul piano di granito, con le orecchie dritte e la bocca aperta" loading="lazy" decoding="async"></div><figcaption><strong>Un corgi</strong>in posa</figcaption></figure></li>
+        </ul>
+        <h3 class="album__sub">Prima e dopo</h3>
+        <ul class="compare">
+          <li class="print"><figure><img src="foto/prima-dopo-golden.webp" width="720" height="927" alt="Golden retriever fulvo di profilo, prima e dopo la toelettatura: dopo il pelo è più ordinato" loading="lazy" decoding="async"><figcaption><strong>Golden retriever</strong></figcaption></figure></li>
+          <li class="print"><figure><img src="foto/prima-dopo-setter.webp" width="720" height="897" alt="Setter inglese bianco a macchie arancio, prima e dopo la toelettatura: dopo le frange e le orecchie sono accorciate" loading="lazy" decoding="async"><figcaption><strong>Setter inglese</strong></figcaption></figure></li>
+          <li class="print"><figure><img src="foto/prima-dopo-volpino.webp" width="720" height="767" alt="Piccolo volpino prima, con il pelo bagnato e arruffato, e dopo, asciutto e gonfio" loading="lazy" decoding="async"><figcaption><strong>Volpino di Pomerania</strong></figcaption></figure></li>
+        </ul>
+        <p class="album__more">Altre foto su <a href="https://www.instagram.com/ilgiardinodeglianimali/" target="_blank" rel="noopener">Instagram<span class="sr"> (si apre in una nuova scheda)</span></a>.</p>
+      </div>
+    </section>
+
+    <!-- ── Servizi ── -->
+    <section class="services" aria-labelledby="servizi">
+      <div class="wrap services__layout">
+        <div>
+          <h2 id="servizi">Cosa si fa qui</h2>
+          <p class="section-lead">Toelettatura professionale per cani e gatti. Si viene su appuntamento.</p>
+          <a class="btn" href="#prenota">Componi il messaggio</a>
+        </div>
+        <ul class="services__list">
+          <li><svg aria-hidden="true"><use href="#i-bath"/></svg><div><h3>Bagno</h3><p>Per cani di ogni stazza, dal carlino al terranova.</p></div></li>
+          <li><svg aria-hidden="true"><use href="#i-brush"/></svg><div><h3>Rimozione del sottopelo</h3><p>Via il pelo morto in eccesso: il mantello torna soffice.</p></div></li>
+          <li><svg aria-hidden="true"><use href="#i-scissors"/></svg><div><h3>Taglio e sfoltitura</h3><p>Una sfoltita generale, o anche solo i peletti delle zampe.</p></div></li>
+          <li><svg aria-hidden="true"><use href="#i-comb"/></svg><div><h3>Nodi e feltro</h3><p>Con pazienza si recupera anche un manto molto annodato.</p></div></li>
+          <li><svg aria-hidden="true"><use href="#i-heart"/></svg><div><h3>La prima volta dei cuccioli</h3><p>Con calma e dolcezza, perché phon e vasca non facciano paura.</p></div></li>
+          <li><svg aria-hidden="true"><use href="#i-washer"/></svg><div><h3>Lavatrice e asciugatrice</h3><p>Per gli accessori del tuo animale.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
     <!-- ── La prenotazione guidata ── -->
-    <section class="booking" id="prenota" aria-labelledby="titolo">
+    <section class="booking booking--flat" id="prenota" aria-labelledby="prenota-titolo">
       <div class="booking__inner">
 
         <div class="booking__ask">
-          <h1 id="titolo">Chi portiamo a farsi bello?</h1>
-          <p class="booking__lead"><span class="js-only">Poche risposte e il messaggio per Daniele è già scritto.</span> Toelettatura per cani e gatti a Oristano, su appuntamento.</p>
+          <h2 class="booking__title" id="prenota-titolo">Chi portiamo a farsi bello?</h2>
+          <p class="booking__lead js-only">Poche risposte e il messaggio per Daniele è già scritto.</p>
 
           <!-- Senza JavaScript -->
           <div class="plain">
@@ -197,51 +262,6 @@
           </div>
         </div>
 
-      </div>
-    </section>
-
-    <!-- ── Album ── -->
-    <section class="album" aria-labelledby="ospiti">
-      <div class="wrap">
-        <h2 id="ospiti">I nostri ospiti</h2>
-        <p class="section-lead">Qualcuno di quelli che sono passati dal tavolo di Daniele.</p>
-        <ul class="album__grid">
-          <li class="print print--wide"><figure><div class="photo"><img src="foto/cucciolo-golden.webp" width="1100" height="1020" alt="Cucciolo di golden retriever color crema sdraiato sul tavolo da toelettatura, con le zampe in avanti" loading="lazy" decoding="async"></div><figcaption><strong>Un cucciolo</strong>golden retriever</figcaption></figure></li>
-          <li class="print"><figure><div class="photo"><img src="foto/jody.webp" width="640" height="640" alt="Jody, volpino di Pomerania color miele, sul tavolo da toelettatura con la lingua fuori" loading="lazy" decoding="async"></div><figcaption><strong>Jody</strong>volpino di Pomerania</figcaption></figure></li>
-          <li class="print"><figure><div class="photo"><img src="foto/carlotta.webp" width="640" height="1138" alt="Carlotta, carlino chiaro con il muso scuro e la lingua di lato" loading="lazy" decoding="async" style="object-position: 50% 18%"></div><figcaption><strong>Carlotta</strong>carlino</figcaption></figure></li>
-          <li class="print"><figure><div class="photo"><img src="foto/linda.webp" width="640" height="853" alt="Daniele sorride seduto accanto a Linda, un grande bovaro del bernese" loading="lazy" decoding="async" style="object-position: 50% 65%"></div><figcaption><strong>Linda</strong>bovaro del bernese</figcaption></figure></li>
-          <li class="print"><figure><div class="photo"><img src="foto/dream.webp" width="640" height="852" alt="Daniele con il pollice alzato accanto a Dream, terranova dal pelo nero" loading="lazy" decoding="async" style="object-position: 50% 30%"></div><figcaption><strong>Dream</strong>terranova</figcaption></figure></li>
-          <li class="print"><figure><div class="photo"><img src="foto/leo-milo.webp" width="640" height="640" alt="Leo e Milo, due cani in piedi uno accanto all'altro sul piano di granito" loading="lazy" decoding="async"></div><figcaption><strong>Leo e Milo</strong>fratelli inseparabili</figcaption></figure></li>
-          <li class="print"><figure><div class="photo"><img src="foto/cucciole.webp" width="640" height="640" alt="Due cucciole di spitz arancio e bianco sul tavolo da toelettatura" loading="lazy" decoding="async"></div><figcaption><strong>Due cucciole</strong>spitz, alla prima toelettatura</figcaption></figure></li>
-          <li class="print"><figure><div class="photo"><img src="foto/gatto.webp" width="640" height="1136" alt="Gatto color crema dal pelo corto, accovacciato sul piano di granito" loading="lazy" decoding="async" style="object-position: 50% 42%"></div><figcaption><strong>Uno di tre gatti</strong>Valentino, Memphis e Minnesota</figcaption></figure></li>
-          <li class="print"><figure><div class="photo"><img src="foto/corgi.webp" width="640" height="640" alt="Corgi seduto sul piano di granito, con le orecchie dritte e la bocca aperta" loading="lazy" decoding="async"></div><figcaption><strong>Un corgi</strong>in posa</figcaption></figure></li>
-        </ul>
-        <h3 class="album__sub">Prima e dopo</h3>
-        <ul class="compare">
-          <li class="print"><figure><img src="foto/prima-dopo-golden.webp" width="720" height="927" alt="Golden retriever fulvo di profilo, prima e dopo la toelettatura: dopo il pelo è più ordinato" loading="lazy" decoding="async"><figcaption><strong>Golden retriever</strong></figcaption></figure></li>
-          <li class="print"><figure><img src="foto/prima-dopo-setter.webp" width="720" height="897" alt="Setter inglese bianco a macchie arancio, prima e dopo la toelettatura: dopo le frange e le orecchie sono accorciate" loading="lazy" decoding="async"><figcaption><strong>Setter inglese</strong></figcaption></figure></li>
-          <li class="print"><figure><img src="foto/prima-dopo-volpino.webp" width="720" height="767" alt="Piccolo volpino prima, con il pelo bagnato e arruffato, e dopo, asciutto e gonfio" loading="lazy" decoding="async"><figcaption><strong>Volpino di Pomerania</strong></figcaption></figure></li>
-        </ul>
-        <p class="album__more">Altre foto su <a href="https://www.instagram.com/ilgiardinodeglianimali/" target="_blank" rel="noopener">Instagram<span class="sr"> (si apre in una nuova scheda)</span></a>.</p>
-      </div>
-    </section>
-
-    <!-- ── Servizi ── -->
-    <section class="services" aria-labelledby="servizi">
-      <div class="wrap services__layout">
-        <div>
-          <h2 id="servizi">Cosa si fa qui</h2>
-          <p class="section-lead">Toelettatura professionale per cani e gatti. Si viene su appuntamento.</p>
-          <a class="btn" href="#prenota">Componi il messaggio</a>
-        </div>
-        <ul class="services__list">
-          <li><svg aria-hidden="true"><use href="#i-bath"/></svg><div><h3>Bagno</h3><p>Per cani di ogni stazza, dal carlino al terranova.</p></div></li>
-          <li><svg aria-hidden="true"><use href="#i-brush"/></svg><div><h3>Rimozione del sottopelo</h3><p>Via il pelo morto in eccesso: il mantello torna soffice.</p></div></li>
-          <li><svg aria-hidden="true"><use href="#i-scissors"/></svg><div><h3>Taglio e sfoltitura</h3><p>Una sfoltita generale, o anche solo i peletti delle zampe.</p></div></li>
-          <li><svg aria-hidden="true"><use href="#i-comb"/></svg><div><h3>Nodi e feltro</h3><p>Con pazienza si recupera anche un manto molto annodato.</p></div></li>
-          <li><svg aria-hidden="true"><use href="#i-heart"/></svg><div><h3>La prima volta dei cuccioli</h3><p>Con calma e dolcezza, perché phon e vasca non facciano paura.</p></div></li>
-          <li><svg aria-hidden="true"><use href="#i-washer"/></svg><div><h3>Lavatrice e asciugatrice</h3><p>Per gli accessori del tuo animale.</p></div></li>
-        </ul>
       </div>
     </section>
 

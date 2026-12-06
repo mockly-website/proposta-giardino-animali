@@ -70,7 +70,7 @@ main:focus { outline: none; }
 .booking :focus-visible { outline-color: var(--yellow); }
 .booking__inner { width: min(100% - var(--gutter) * 2, 70rem); margin-inline: auto; display: grid; gap: 2rem; }
 .booking__ask { min-width: 0; }
-.booking h1 { font-size: clamp(2.5rem, 1.2rem + 5.6vw, 5rem); font-weight: 700; line-height: 1; letter-spacing: -.01em; max-width: 11ch; }
+.booking h1, .booking__title { font-size: clamp(2.5rem, 1.2rem + 5.6vw, 5rem); font-weight: 700; line-height: 1; letter-spacing: -.01em; max-width: 11ch; }
 .booking__lead { max-width: 38ch; }
 
 .plain { display: none; }
@@ -233,3 +233,34 @@ body.has-dock { padding-bottom: 5rem; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ── Ingresso: Daniele e gli ospiti a rotazione ── */
+.booking--flat { border-radius: 0; }
+.btn--ghost { background: transparent; color: var(--white); border-color: var(--white); }
+.btn--ghost:hover { background: rgb(255 255 255 / .16); }
+.hero2__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.hero2 .booking__lead { max-width: 34ch; }
+.hero2 h1 { font-size: clamp(2.35rem, 1rem + 4.6vw, 4.2rem); max-width: 15ch; }
+.hero2__where { margin: 1.25rem 0 0; }
+.hero2__where a { display: inline-block; padding-block: .6rem; font-weight: 600; }
+.hero2 :focus-visible { outline-color: var(--yellow); }
+/* tre foto da album, sovrapposte; cambiano una alla volta */
+.fan { display: flex; align-items: flex-start; justify-content: center; padding-inline: .5rem; }
+.print--fan { flex: 0 0 auto; width: 36%; margin-left: -5%; box-shadow: 0 10px 24px rgb(0 0 0 / .28); }
+.print--fan:first-child { margin-left: 0; width: 32%; rotate: -5deg; margin-top: 1.5rem; }
+.print--fan:nth-child(2) { rotate: 2deg; z-index: 1; width: 38%; }
+.print--fan:nth-child(3) { rotate: -2.5deg; margin-top: 1rem; }
+.print--fan::before, .print--fan::after { background: var(--yellow); }
+.print--fan { padding-bottom: .35rem; }
+.print--fan figcaption { padding-top: .35rem; font: 600 .78rem/1.2 var(--display); color: var(--cocoa); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.photo img { transition: opacity .45s ease; }
+.photo.is-out img { opacity: 0; }
+.fan__pause { display: block; margin: 1.25rem auto 0; min-height: 44px; padding: 0 .5rem; background: none; border: 0; color: var(--white); font: 600 1rem var(--display); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.album__grid--six { margin-bottom: 0; }
+@media (min-width: 48rem) { .album__grid--six { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 60rem) {
+  .hero2__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 2rem; }
+  .fan { padding-inline: 0; }
+  .print--fan figcaption { font-size: .95rem; }
+}
+@media (prefers-reduced-motion: reduce) { .photo img { transition: none; } }
